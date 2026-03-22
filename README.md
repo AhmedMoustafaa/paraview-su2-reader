@@ -92,11 +92,26 @@ SU2 uses VTK element type IDs directly, so no remapping is needed:
 | 13 | Wedge | VTK_WEDGE |
 | 14 | Pyramid | VTK_PYRAMID |
 
+## Converting .su2 to other formats
+
+To convert `.su2` meshes to VTK or other formats, use
+[meshio](https://github.com/nschloe/meshio). Note that upstream meshio has several
+bugs affecting SU2 v7/v8 meshes — CRLF line endings cause crashes, and FFD box
+sections generate 60,000+ spurious warnings. A patched version is available:
+
+```bash
+pip install meshio-su2-fix
+meshio convert mesh.su2 mesh.vtu
+```
+
+The patches are also submitted upstream as a
+[pull request](https://github.com/nschloe/meshio/pulls).
+
 ## Known limitations
 
 - Large meshes (millions of cells) may load slowly — the reader is pure Python.
   For performance-critical workflows, convert to VTK format first using
-  [meshio](https://github.com/nschloe/meshio): `meshio convert mesh.su2 mesh.vtu`
+  [meshio-su2-fix](https://pypi.org/project/meshio-su2-fix): `meshio convert mesh.su2 mesh.vtu`
 - Solution files (`.csv`, restart files) are not read — mesh geometry only
 - Periodic boundary pairing information in `NPERIODIC` sections is skipped, not parsed
 
