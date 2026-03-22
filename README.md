@@ -105,7 +105,7 @@ meshio convert mesh.su2 mesh.vtu
 ```
 
 The patches are also submitted upstream as a
-[pull request](https://github.com/nschloe/meshio/pulls).
+[pull request](https://github.com/nschloe/meshio/pull/1552).
 
 ## Known limitations
 
